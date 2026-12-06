@@ -1,0 +1,23 @@
+# Secretos (obligatorio desde el Día 2)
+.env
+.env.*
+*.key
+config.local.php
+
+# Dependencias y entorno
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Datos locales y salidas
+*.log
+*.sql.bak
+/exports/
