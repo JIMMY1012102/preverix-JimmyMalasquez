@@ -1,4 +1,24 @@
-# PREVERIX · Especificación del PMV (Día 2)
+# PREVERIX · PMV (Días 2 y 3)
+
+## Instalación en XAMPP para Linux (antiX, 64 bits)
+
+Los comandos se ejecutan desde la carpeta del repositorio.
+
+1. Instalar XAMPP para Linux desde https://www.apachefriends.org (queda en `/opt/lampp`):
+   `chmod +x xampp-linux-x64-*-installer.run && sudo ./xampp-linux-x64-*-installer.run`
+2. Iniciar los servicios: `sudo /opt/lampp/lampp start`
+3. Importar la base (`schema.sql` borra la base `preverix` si ya existe):
+   `/opt/lampp/bin/mysql -u root < database/schema.sql`
+   `/opt/lampp/bin/mysql -u root < database/seed.sql`
+4. Crear la configuración: `cp app/config.example.php app/config.local.php` (XAMPP usa `root` sin clave).
+5. Copiar el proyecto al servidor: `sudo mkdir -p /opt/lampp/htdocs/preverix && sudo cp -r app /opt/lampp/htdocs/preverix/`
+6. Abrir `http://localhost/preverix/app/public/` (phpMyAdmin: `http://localhost/phpmyadmin`).
+
+Bitácora del Día 3: [docs/bitacora-dia3.md](docs/bitacora-dia3.md)
+
+---
+
+## Especificación (Día 2)
 
 **Universidad Nacional de Cañete · Ingeniería de Sistemas · Inteligencia Artificial · VI ciclo · 2026-II**
 **Docente:** Dra. Amanda Durán Carhuamaca

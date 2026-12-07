@@ -375,3 +375,15 @@ Todos usan Gemini con `responseMimeType: application/json` y `responseSchema`. E
 
 - ADR-001: `docs/adr/ADR-001-cumplimiento-inv1.md`
 - ADR-002: `docs/adr/ADR-002-mcp-solo-lectura.md`
+
+## 5.6 Enmiendas del Día 3
+
+Estas enmiendas prevalecen sobre las secciones 5.1 a 5.4. El esquema real es `database/schema.sql`; el detalle está en `docs/bitacora-dia3.md`, bloque D.
+
+- E-1: `estado_evidencia` y `estado_vigencia` pasan de catálogos a campos de `afirmacion` con `CHECK`.
+- E-2: `codigo` y `es_simulada` en `cargo`, `fuente` y `vinculo`; `codigo` en `afirmacion`.
+- E-3: solo se admiten personas simuladas; se quita `persona.id_fuente_oficial`.
+- E-4: `expediente` agrega `pais` y `objetivo`, y se permite más de un expediente.
+- E-5: disparadores adicionales `trg_afirmacion_validar` y `trg_afirmacion_no_borrar`.
+- E-6: carpetas `database/schema.sql` y `database/seed.sql`.
+- E-7: pantallas del Día 3: ficha, directorio, detalle con evidencia y registrar o corregir.

@@ -10,9 +10,9 @@ preverix-equipoN/
 │  │  ├─ Servicios/      # ExtractorServicio, ValidadorSalida, ReporteServicio
 │  │  └─ Repositorios/   # Acceso a MySQL (PDO)
 │  └─ vistas/            # Plantillas de pantallas
-├─ db/
-│  ├─ esquema.sql        # Tablas, restricciones y disparadores
-│  └─ semillas.sql       # Catálogos y datos DEMO-
+├─ database/
+│  ├─ schema.sql         # Tablas, restricciones y disparadores
+│  └─ seed.sql           # Catálogos y datos DEMO-
 ├─ mcp/                  # Servidor MCP en Python (solo lectura)
 ├─ n8n/                  # Flujos exportados en JSON
 ├─ docs/                 # D0, validación y ADR
@@ -39,6 +39,6 @@ preverix-equipoN/
 
 ## Reglas de estructura
 
-- Las reglas de integridad (claves foráneas, `NOT NULL`, `CHECK`, disparadores) viven en `db/esquema.sql`.
+- Las reglas de integridad (claves foráneas, `NOT NULL`, `CHECK`, disparadores) viven en `database/schema.sql`.
 - Ninguna vista contiene SQL. Todo acceso a datos pasa por `Repositorios/`.
 - Los textos de interfaz y comentarios van en español.

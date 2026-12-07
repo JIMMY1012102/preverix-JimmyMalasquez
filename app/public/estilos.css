@@ -1,0 +1,18 @@
+body{font-family:system-ui,Segoe UI,sans-serif;margin:0;background:#f5f6f8;color:#1d2330}
+nav{background:#14324a;padding:12px 24px}nav a{color:#fff;margin-right:20px;text-decoration:none;font-weight:600}
+main{max-width:1150px;margin:0 auto;padding:16px 24px}
+table{width:100%;border-collapse:collapse;background:#fff;margin-bottom:24px;font-size:14px}
+th,td{border:1px solid #d9dde3;padding:7px 9px;text-align:left;vertical-align:top}th{background:#e9edf2}
+form.panel{background:#fff;padding:16px;border:1px solid #d9dde3;margin-bottom:20px}
+label{display:block;font-weight:600;margin:10px 0 4px}input,select,textarea{padding:7px;font:inherit;box-sizing:border-box}
+.panel input,.panel select,.panel textarea{width:100%}.filtros label{display:inline-block;margin-right:12px}
+button,.boton{background:#14324a;color:#fff;border:0;padding:8px 16px;cursor:pointer;text-decoration:none;margin-top:12px;display:inline-block}
+.ev,.vig,.sim{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;border:1px solid #8a94a6;margin:1px 0}
+.confirmado{background:#1b6e3c;border-color:#1b6e3c;color:#fff;font-weight:700}
+.sugerido{background:#fff4d6;border:2px dashed #b36b00;color:#7a4800;font-style:italic}
+.sim{background:#6b2fa0;border-color:#6b2fa0;color:#fff}
+.dato{margin-bottom:6px}.dato.es-sugerido{font-style:italic;border-left:3px dashed #b36b00;padding-left:6px;color:#7a4800}
+.error{background:#fde8e8;border:1px solid #c53030;padding:10px;color:#8b1a1a}
+.ok{background:#e6f6ec;border:1px solid #1b6e3c;padding:10px}
+tr.historico{background:#eee;color:#666}
+.filtros input[type=checkbox]{width:auto;margin-right:6px}
