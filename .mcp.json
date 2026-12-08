@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "preverix": {
+      "type": "stdio",
+      "command": ".venv/bin/python",
+      "args": ["mcp/servidor.py"]
+    }
+  }
+}

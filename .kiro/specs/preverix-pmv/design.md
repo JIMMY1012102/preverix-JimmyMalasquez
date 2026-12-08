@@ -387,3 +387,14 @@ Estas enmiendas prevalecen sobre las secciones 5.1 a 5.4. El esquema real es `da
 - E-5: disparadores adicionales `trg_afirmacion_validar` y `trg_afirmacion_no_borrar`.
 - E-6: carpetas `database/schema.sql` y `database/seed.sql`.
 - E-7: pantallas del Día 3: ficha, directorio, detalle con evidencia y registrar o corregir.
+
+## 5.7 Enmiendas del Día 4
+
+Prevalecen sobre las secciones anteriores. Detalle en `docs/bitacora-dia4.md`.
+
+- E-8: `fuente.clase` (oficial_cliente, declaracion_profesional, tercero) y `fuente.texto`.
+- E-9: una fuente `DEMO-` puede ser oficial del cliente.
+- E-10: `afirmacion.sujeto_texto`.
+- E-11: `descarte_extraccion.regla`.
+- E-12: el extractor usa el esquema de la sección 3.1 del Documento 4.
+- E-13: familia y nivel de cargos extraídos se asignan por palabras del título.

@@ -47,9 +47,12 @@ CREATE TABLE fuente (
   es_oficial TINYINT(1) NOT NULL DEFAULT 0,
   fecha_consulta DATE NOT NULL,
   fecha_dato DATE NULL,
+  clase VARCHAR(30) NOT NULL DEFAULT 'tercero',
+  texto MEDIUMTEXT NULL,
+  CONSTRAINT chk_fuente_clase CHECK (clase IN ('oficial_cliente','declaracion_profesional','tercero')),
   CONSTRAINT chk_fuente_consulta CHECK (fecha_consulta >= '2000-01-01'),
   CONSTRAINT chk_fuente_demo CHECK (
-    (es_simulada = 1 AND codigo IS NOT NULL AND codigo LIKE 'DEMO-%' AND es_oficial = 0)
+    (es_simulada = 1 AND codigo IS NOT NULL AND codigo LIKE 'DEMO-%')
     OR (es_simulada = 0 AND codigo IS NULL AND url IS NOT NULL))
 ) ENGINE=InnoDB;
 
@@ -105,6 +108,7 @@ CREATE TABLE afirmacion (
   codigo VARCHAR(30) NULL,
   sujeto_tipo VARCHAR(20) NOT NULL,
   sujeto_id INT NOT NULL,
+  sujeto_texto VARCHAR(200) NULL,
   atributo VARCHAR(60) NOT NULL,
   valor TEXT NOT NULL,
   texto_literal TEXT NOT NULL,
@@ -189,6 +193,7 @@ CREATE TABLE accion (
 CREATE TABLE descarte_extraccion (
   id_descarte INT AUTO_INCREMENT PRIMARY KEY,
   id_fuente INT NOT NULL,
+  regla VARCHAR(10) NOT NULL,
   propuesta_json TEXT NOT NULL,
   motivo VARCHAR(300) NOT NULL,
   registrado_en DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -234,6 +239,7 @@ BEGIN
   IF NOT (OLD.es_historico = 0 AND NEW.es_historico = 1 AND NEW.estado_vigencia = 'Histórico'
       AND NEW.id_afirmacion = OLD.id_afirmacion AND NEW.codigo <=> OLD.codigo
       AND NEW.sujeto_tipo = OLD.sujeto_tipo AND NEW.sujeto_id = OLD.sujeto_id
+      AND NEW.sujeto_texto <=> OLD.sujeto_texto
       AND BINARY NEW.atributo = BINARY OLD.atributo AND BINARY NEW.valor = BINARY OLD.valor
       AND BINARY NEW.texto_literal = BINARY OLD.texto_literal AND NEW.id_fuente = OLD.id_fuente
       AND NEW.estado_evidencia = OLD.estado_evidencia AND NEW.version = OLD.version

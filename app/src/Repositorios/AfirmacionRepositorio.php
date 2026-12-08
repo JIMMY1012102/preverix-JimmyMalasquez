@@ -41,6 +41,7 @@ class AfirmacionRepositorio
         try {
             $version = 1;
             $codigo = null;
+            $sujetoTexto = null;
             if ($idAnterior !== null) {
                 $previa = consulta('SELECT * FROM afirmacion WHERE id_afirmacion = ? FOR UPDATE', [$idAnterior])->fetch();
                 if (!$previa || $previa['es_historico']) {
@@ -49,15 +50,16 @@ class AfirmacionRepositorio
                 consulta("UPDATE afirmacion SET es_historico = 1, estado_vigencia = 'Histórico' WHERE id_afirmacion = ?", [$idAnterior]);
                 $version = $previa['version'] + 1;
                 $codigo = $previa['codigo'];
+                $sujetoTexto = $previa['sujeto_texto'];
             }
             $simulada = consulta('SELECT es_simulada FROM fuente WHERE id_fuente = ?', [$d['id_fuente']])->fetchColumn();
             if ($simulada && $codigo === null) {
                 $codigo = 'DEMO-A-' . strtoupper(bin2hex(random_bytes(3)));
             }
             consulta('INSERT INTO afirmacion (codigo, sujeto_tipo, sujeto_id, atributo, valor, texto_literal, id_fuente,
-                estado_evidencia, estado_vigencia, version, id_afirmacion_anterior) VALUES (?,?,?,?,?,?,?,?,?,?,?)',
+                estado_evidencia, estado_vigencia, version, id_afirmacion_anterior, sujeto_texto) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
                 [$codigo, $d['sujeto_tipo'], $d['sujeto_id'], $d['atributo'], $d['valor'], $d['texto_literal'],
-                 $d['id_fuente'], $d['estado_evidencia'], $d['estado_vigencia'], $version, $idAnterior]);
+                 $d['id_fuente'], $d['estado_evidencia'], $d['estado_vigencia'], $version, $idAnterior, $sujetoTexto]);
             $id = (int) $pdo->lastInsertId();
             if ($idSegunda !== null) {
                 consulta('INSERT INTO afirmacion_fuente (id_afirmacion, id_fuente) VALUES (?, ?)', [$id, $idSegunda]);

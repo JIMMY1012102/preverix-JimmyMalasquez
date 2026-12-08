@@ -113,3 +113,6 @@ INSERT INTO accion (id_expediente, descripcion, responsable, canal, estado) VALU
 (1, 'Presentación de la oferta técnica', 'Equipo comercial', 'Canal oficial', 'pendiente'),
 (1, 'Evaluación del proveedor', 'Equipo comercial', 'Canal oficial', 'pendiente'),
 (1, 'Solicitud de cotización (RFQ)', 'Equipo comercial', 'Canal oficial', 'pendiente');
+
+-- Tipo de fuente (Día 4): las tres reales son oficiales
+UPDATE fuente SET clase = 'oficial_cliente' WHERE id_fuente IN (1, 2, 3);

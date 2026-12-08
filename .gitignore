@@ -1,6 +1,7 @@
 # Secretos (obligatorio desde el Día 2)
 .env
 .env.*
+!.env.example
 *.key
 config.local.php
 

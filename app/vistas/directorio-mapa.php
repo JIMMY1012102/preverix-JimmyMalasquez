@@ -56,8 +56,10 @@ function listaDatos(array $lista): string
     $html = '';
     foreach ($lista as $a) {
         $sug = $a['estado_evidencia'] === 'Sugerido por PREVERIX' ? ' es-sugerido' : '';
-        $html .= '<div class="dato' . $sug . '"><b>' . e($a['atributo']) . ':</b> ' . e($a['valor'])
-            . simulado($a['codigo']) . '<br>' . insignias($a) . '</div>';
+        $html .= '<div class="dato' . $sug . '"><b>' . e($a['atributo']) . ':</b> '
+            . ($a['sujeto_texto'] && $a['sujeto_tipo'] === 'organizacion' ? e($a['sujeto_texto']) . ' — ' : '') . e($a['valor'])
+            . simulado($a['codigo']) . '<br>' . insignias($a)
+            . ' <small>Fuente: ' . e($a['codigo_fuente'] ?? $a['titulo_documento']) . '</small></div>';
     }
     return $html ?: '<i>Sin datos registrados</i>';
 }

@@ -29,6 +29,15 @@ foreach ($repo->deSujeto($tipo, $id) as $a) {
 <td><?= e($sujeto['titulo_traduccion'] ?? 'Sin traducción') ?></td></tr>
 </table>
 <?php endif ?>
+<?php if ($tipo === 'persona'):
+    $porCargo = array_column($dir->cargos(), null, 'id_cargo'); ?>
+<table>
+<tr><th>Título original del cargo</th><th>Idioma</th><th>Traducción</th></tr>
+<?php foreach ($dir->vinculos() as $v): if ($v['id_persona'] == $id && $v['id_cargo']): $c = $porCargo[$v['id_cargo']]; ?>
+<tr><td><?= e($c['titulo_original']) ?></td><td><?= e($c['idioma_titulo']) ?></td><td><?= e($c['titulo_traduccion'] ?? 'Sin traducción') ?></td></tr>
+<?php endif; endforeach ?>
+</table>
+<?php endif ?>
 <a class="boton" href="?p=afirmacion&tipo=<?= e($tipo) ?>&id=<?= $id ?>">Registrar afirmación</a>
 <?php if (!$porAtributo): ?><p>Sin afirmaciones registradas.</p><?php endif ?>
 <?php foreach ($porAtributo as $atributo => $versiones): ?>
@@ -38,7 +47,7 @@ foreach ($repo->deSujeto($tipo, $id) as $a) {
 <?php foreach ($versiones as $a): ?>
 <tr class="<?= $a['es_historico'] ? 'historico' : '' ?>">
 <td><b><?= e($a['version']) ?></b><br><?= $a['es_historico'] ? 'Histórica' : 'Actual' ?></td>
-<td><?= e($a['valor']) ?><?= simulado($a['codigo']) ?><br><small>«<?= e($a['texto_literal']) ?>»</small></td>
+<td><?= $a['sujeto_texto'] && $tipo === 'organizacion' ? e($a['sujeto_texto']) . ' — ' : '' ?><?= e($a['valor']) ?><?= simulado($a['codigo']) ?><br><small>«<?= e($a['texto_literal']) ?>»</small></td>
 <td><?= insignias($a) ?></td>
 <td><?= e($a['titulo_documento']) ?> (<?= e($a['organizacion_emisora']) ?>)<?= simulado($a['codigo_fuente']) ?><br>
 <?php if ($a['url']): ?><a href="<?= e($a['url']) ?>" target="_blank" rel="noopener">Abrir enlace</a><?php else: ?><small>Sin enlace (fuente simulada)</small><?php endif ?>

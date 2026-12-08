@@ -14,6 +14,16 @@ Los comandos se ejecutan desde la carpeta del repositorio.
 5. Copiar el proyecto al servidor: `sudo mkdir -p /opt/lampp/htdocs/preverix && sudo cp -r app /opt/lampp/htdocs/preverix/`
 6. Abrir `http://localhost/preverix/app/public/` (phpMyAdmin: `http://localhost/phpmyadmin`).
 
+### Día 4 · Motor de IA
+
+1. Volver a importar `database/schema.sql` y `database/seed.sql` (cambió el esquema).
+2. `cp .env.example .env` y escribir la clave en `GEMINI_API_KEY`. El archivo `.env` no se sube.
+3. Se necesita la extensión cURL de PHP (`sudo apt install php-curl`).
+4. Redactar `prompts/extractor_v1.md` y abrir «Extraer afirmaciones». Textos en [docs/textos-prueba-dia4.md](docs/textos-prueba-dia4.md).
+5. Servidor MCP: ver [mcp/README.md](mcp/README.md).
+
+Bitácora del Día 4: [docs/bitacora-dia4.md](docs/bitacora-dia4.md)
+
 Bitácora del Día 3: [docs/bitacora-dia3.md](docs/bitacora-dia3.md)
 
 ---
